@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Better Auth + Next.js Prototype
 
-## Getting Started
+This subproject is an authentication-focused prototype built with Next.js, Better Auth, Drizzle ORM, and PostgreSQL. It is a sandbox for testing modern auth architecture and schema-driven user/session management.
 
-First, run the development server:
+## Stack
+
+- Next.js 15 (App Router)
+- Better Auth
+- Drizzle ORM + Drizzle Kit
+- PostgreSQL 17 (via Docker Compose)
+- TypeScript
+
+## Current Scope
+
+- Better Auth server integration via Next.js route handler
+- Email/password auth enabled in Better Auth config
+- Drizzle adapter wired to PostgreSQL
+- Auth schema defined for users, sessions, accounts, and verification records
+
+## Important Paths
+
+- `src/lib/auth.ts` - Better Auth setup
+- `src/app/api/auth/[...all]/routes.ts` - Next.js auth route handler
+- `src/drizzle/schemas/auth.ts` - Drizzle auth-related tables
+- `drizzle.config.ts` - Drizzle migration config
+- `docker-compose.yml` - local PostgreSQL service
+
+## Prerequisites
+
+- Node.js 20+
+- npm
+- Docker (for local PostgreSQL)
+
+## Environment Variables
+
+Create a `.env` file in this folder:
+
+```env
+DATABASE_URL="postgresql://<user>:<password>@localhost:5432/<db_name>"
+DB_USER="postgres"
+DB_PASSWORD="postgres"
+DB_NAME="better_auth"
+```
+
+`DATABASE_URL` is required by both `src/drizzle/db.ts` and `drizzle.config.ts`.
+
+## Local Setup
+
+### 1) Start PostgreSQL
+
+```bash
+docker compose up -d
+```
+
+### 2) Install dependencies
+
+```bash
+npm install
+```
+
+### 3) Generate and apply schema
+
+```bash
+npm run db:generate
+npm run db:migrate
+```
+
+### 4) Start app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - start development server
+- `npm run build` - production build
+- `npm run start` - run production build
+- `npm run db:generate` - generate Drizzle migration files
+- `npm run db:migrate` - apply migrations
+- `npm run db:push` - push schema directly to DB
+- `npm run db:studio` - open Drizzle Studio
+- `npm run auth:generate` - generate Better Auth schema artifacts
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This repository section is a prototype and still evolving.
+- Keep all secrets in local environment files only.

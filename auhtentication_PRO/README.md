@@ -17,6 +17,13 @@ This subproject is an authentication-focused prototype built with Next.js, Bette
 - Drizzle adapter wired to PostgreSQL
 - Auth schema defined for users, sessions, accounts, and verification records
 
+## Backend-Relevant Concepts
+
+- auth provider abstraction over custom database schemas
+- persistent session modeling (user/session/account/verification tables)
+- migration-driven schema evolution with Drizzle Kit
+- API-route-based auth handling in App Router projects
+
 ## Important Paths
 
 - `src/lib/auth.ts` - Better Auth setup
@@ -88,3 +95,8 @@ Open `http://localhost:3000`.
 
 - This repository section is a prototype and still evolving.
 - Keep all secrets in local environment files only.
+
+## Current Limitations
+
+- UI/auth flows are still in prototype stage and not finalized for production.
+- No dedicated test suite is configured yet for this subproject.

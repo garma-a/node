@@ -26,6 +26,12 @@ Server URL: `http://localhost:8080`
 - Splitting handlers into dedicated modules (`movie/controller.js`)
 - Understanding request/response helper methods
 
+## Backend Patterns Practiced
+
+- route-level module decomposition
+- controller abstraction for domain data access
+- HTTP lifecycle observation through request metadata
+
 ## Visual References
 
 ### Express Request Methods
@@ -41,7 +47,6 @@ Server URL: `http://localhost:8080`
 ### Dynamic Routing Illustration
 
 ![dynamic_routing_inside_express](./dynamic_routing_inside_express.png)
-
 
 
 

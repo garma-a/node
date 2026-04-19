@@ -26,6 +26,13 @@ This frontend depends on the backend in:
 
 The UI fetches data from endpoints served on `http://localhost:8080`.
 
+Backend API operations used by this UI:
+
+- `GET /getAllMovies`
+- `GET /GetAllMoviesByTitle?title=...`
+- `POST /sendmovie`
+- `DELETE /deleteMovie?by=title&title=...`
+
 ## Run Locally
 
 ### 1) Install dependencies

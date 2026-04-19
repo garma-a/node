@@ -13,6 +13,14 @@ This repository is a practical learning workspace built while studying backend a
 - Full-stack movie CRUD app (React + Express + MongoDB)
 - Focused exercises for Node core concepts and module systems
 
+## Backend-Focused Learning Outcomes
+
+- authentication and session strategies (JWT, cookies, Better Auth)
+- API layering with routers, middleware, and controller modules
+- data modeling in both relational and document databases
+- real-time communication patterns with WebSockets
+- local deployment and containerized service orchestration
+
 ## Repository Structure
 
 - `api_Design/` - typed Express API with Prisma models (`User`, `Product`, `Update`, `UpdatePoint`)
@@ -63,5 +71,13 @@ npm run dev
 - Some projects are production-oriented prototypes, while others are learning sandboxes.
 - Keep environment variables local to each subproject and avoid committing secrets.
 
+## Recruiter Context
+
+If you are reviewing this repository for backend roles, start with:
+
+1. `api_Design/`
+2. `Authentication/backend/`
+3. `web_sockets/`
+4. `auhtentication_PRO/`
 
 

@@ -1,12 +1,69 @@
-# React + Vite
+# FullStackApp Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for the FullStackApp movie management project. The UI communicates with the Express backend to list, search, add, update, and delete movie records.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Home view with movie list
+- Search by title
+- Add new movie entries
+- Delete movie entries
+- Client-side routing with React Router
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 19
+- Vite 6
+- TypeScript
+- React Router
+- Tailwind CSS
+
+## Related Backend
+
+This frontend depends on the backend in:
+
+- `../backend`
+
+The UI fetches data from endpoints served on `http://localhost:8080`.
+
+Backend API operations used by this UI:
+
+- `GET /getAllMovies`
+- `GET /GetAllMoviesByTitle?title=...`
+- `POST /sendmovie`
+- `DELETE /deleteMovie?by=title&title=...`
+
+## Run Locally
+
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Start frontend
+
+```bash
+npm run dev
+```
+
+### 3) Make sure backend API is reachable on `http://localhost:8080`
+
+Recommended: use the Docker workflow below from `FullStackApp/` to run frontend, backend, and MongoDB together.
+
+## Docker Workflow (Project Root)
+
+From `FullStackApp/`:
+
+```bash
+docker compose up --build
+```
+
+This starts frontend, backend, and MongoDB together.
+
+## Scripts
+
+- `npm run dev` - Vite dev server
+- `npm run build` - production build
+- `npm run preview` - preview production build
+- `npm run lint` - run linter
